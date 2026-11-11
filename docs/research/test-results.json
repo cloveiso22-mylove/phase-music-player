@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "checks": [
+    "empty desktop",
+    "pointer render",
+    "multi import including invalid file",
+    "playlist creation",
+    "play pause seek next",
+    "browse without changing queue",
+    "reload persistence and play",
+    "mobile no overflow",
+    "reduced motion fallback"
+  ],
+  "errors": []
+}

@@ -1,0 +1,11 @@
+import React,{useEffect,useState} from 'react';
+import {createRoot} from 'react-dom/client';
+import {BrowserRouter,Routes,Route,Link} from 'react-router-dom';
+import {readLibrary,type Playlist,type Track} from './data/library';
+import {Player,PlayerProvider} from './features/Player';
+import {ImportDialog} from './features/ImportDialog';
+import {Home,Detail} from './pages/Pages';
+import './style.css';
+import {ForestScene} from './features/ForestScene';
+import './refinement.css';
+function App(){const [playlists,setPlaylists]=useState<Playlist[]>([]),[tracks,setTracks]=useState<Track[]>([]),[importing,setImporting]=useState(false),[error,setError]=useState('');async function refresh(){try{const l=await readLibrary();setPlaylists(l.playlists);setTracks(l.tracks);}catch{setError('无法读取本地曲库，请允许浏览器存储后重试。');}}useEffect(()=>{void refresh();},[]);return <PlayerProvider><div className="app"><ForestScene/><header><Link className="brand" to="/">PHASE<span>个人声音档案</span></Link><span className="header-center">[ LOCAL MUSIC EXPLORER ]</span><button className="import-link" onClick={()=>setImporting(true)}>＋ 导入音乐</button></header>{error&&<p role="alert">{error}</p>}<Routes><Route path="/" element={<Home playlists={playlists} tracks={tracks} onImport={()=>setImporting(true)}/>}/><Route path="/playlists/:id" element={<Detail onRefresh={refresh} playlists={playlists} tracks={tracks} onImport={()=>setImporting(true)}/>}/><Route path="*" element={<main><h1>这个页面不存在</h1><Link to="/">返回声音档案</Link></main>}/></Routes><Player/>{importing&&<ImportDialog playlists={playlists} onClose={()=>setImporting(false)} onRefresh={refresh}/>}</div></PlayerProvider>;}createRoot(document.getElementById('root')!).render(<React.StrictMode><BrowserRouter><App/></BrowserRouter></React.StrictMode>);

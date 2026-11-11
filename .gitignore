@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.tsbuildinfo
+test-results/
+.env
+.env.*
+!.env.example
+# Downloaded reference code stays local.
+docs/research/source-bundle.js
+docs/research/site.js
+docs/research/params.js
+docs/research/source.css
+docs/research/*-reference.txt
+docs/research/motion-excerpts.txt

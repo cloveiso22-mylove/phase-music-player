@@ -1,0 +1,7 @@
+import {useEffect,useRef,useState} from 'react';
+import {renamePlaylist,type Playlist} from '../data/library';
+export function RenameDialog({playlist,onClose,onSaved}:{playlist:Playlist;onClose:()=>void;onSaved:()=>Promise<void>}){
+ const dialog=useRef<HTMLDialogElement>(null);const input=useRef<HTMLInputElement>(null);const [name,setName]=useState(playlist.name);const [busy,setBusy]=useState(false);const [error,setError]=useState('');
+ useEffect(()=>{dialog.current?.showModal();input.current?.select();},[]);
+ return <dialog ref={dialog} aria-labelledby="rename-title" onCancel={e=>{if(busy)e.preventDefault();else onClose();}}><form onSubmit={async e=>{e.preventDefault();if(!name.trim()||busy)return;setBusy(true);setError('');try{await renamePlaylist(playlist.id,name);await onSaved();onClose();}catch{setError('保存失败，请重试。');setBusy(false);}}}><div className="dialog-top"><span>编辑歌单</span><button type="button" aria-label="关闭重命名" disabled={busy} onClick={onClose}>×</button></div><h2 id="rename-title">重命名歌单</h2><label>歌单名称<input ref={input} autoFocus maxLength={60} value={name} disabled={busy} onChange={e=>setName(e.target.value)}/></label>{error&&<p role="alert">{error}</p>}<div className="rename-actions"><button type="button" className="import-link" disabled={busy} onClick={onClose}>取消</button><button className="primary" disabled={busy||!name.trim()} type="submit">{busy?'保存中…':'保存名称'}</button></div></form></dialog>;
+}
