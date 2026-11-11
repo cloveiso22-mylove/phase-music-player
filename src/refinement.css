@@ -11,3 +11,4 @@
 .record-art.is-playing{animation-play-state:running}
 @keyframes record-turn{from{transform:translateX(-50%) rotate(-20deg)}to{transform:translateX(-50%) rotate(340deg)}}
 @media(prefers-reduced-motion:reduce){.record-art{animation:none!important}}
+.pin{max-width:22%;align-items:flex-start}.pin>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pin-cross{box-shadow:inset 0 1px 0 #fff9,0 0 12px #d3e8ff35;background:linear-gradient(135deg,#e6edf661,#a8c0d326)}
