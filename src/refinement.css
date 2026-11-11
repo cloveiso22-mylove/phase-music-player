@@ -12,3 +12,14 @@
 @keyframes record-turn{from{transform:translateX(-50%) rotate(-20deg)}to{transform:translateX(-50%) rotate(340deg)}}
 @media(prefers-reduced-motion:reduce){.record-art{animation:none!important}}
 .pin{max-width:22%;align-items:flex-start}.pin>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pin-cross{box-shadow:inset 0 1px 0 #fff9,0 0 12px #d3e8ff35;background:linear-gradient(135deg,#e6edf661,#a8c0d326)}
+.playlist-pins{inset:0;pointer-events:none}
+.playlist-pins .pin{position:absolute;display:block;width:var(--tile-size,18px);height:var(--tile-size,18px);max-width:none;transform:translate(-50%,-50%);visibility:hidden;pointer-events:auto;overflow:visible}
+.playlist-pins .pin-cross{width:100%;height:100%;border:0;background:none;box-shadow:none;font-size:12px;line-height:1;text-shadow:0 1px 3px #18231b;color:white;transform:none}
+.playlist-pins .pin>span:last-child{position:absolute;left:calc(100% + 9px);bottom:50%;width:105px;max-width:17vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;text-shadow:0 1px 5px #000,0 0 12px #000}
+.playlist-pins .pin small{font-size:9px;margin-top:4px}
+.playlist-pins .pin:focus-visible{outline:2px solid white;outline-offset:3px}
+.wall:has(.grid-fallback) .playlist-pins{inset:20% 12%}
+.wall:has(.grid-fallback) .pin{visibility:visible!important;left:unset;top:unset;background:#b4c6bc99;border:1px solid #f0fff1}
+.static-grid{grid-template-columns:repeat(36,1fr);grid-template-rows:repeat(14,1fr);gap:3px}
+@media(max-width:700px){.playlist-pins .pin>span:last-child{font-size:9px;left:calc(100% + 5px);max-width:18vw}.playlist-pins .pin small{font-size:8px}.playlist-pins .pin-cross{font-size:9px}}
+.wall:has(.grid-fallback) .pin{width:calc(100% / 36 - 3px);height:calc(100% / 14 - 3px)}
