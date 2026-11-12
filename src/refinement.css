@@ -30,3 +30,10 @@
 .track-row{display:flex;align-items:center;gap:8px}.track-row .track{flex:1;min-width:0}.remove-track{font-size:11px;color:#d8bdb5;padding:10px 8px;border-radius:7px;flex-shrink:0}.remove-track:hover{background:#d9927d20}.delete-trigger{margin-left:10px;color:#e0b9ac}
 
 .wall-label{transform:translateY(-30px)}
+/* Opening sequence: independent from asset loading and playback. */
+.is-entering .forest-scene{animation:forest-arrive 1.8s ease-out both}
+.is-entering .scene-heading{animation:title-arrive 1.4s ease-out both}
+.skip-intro{position:fixed;right:26px;bottom:132px;z-index:20;padding:9px 16px;border:1px solid #cfdfd34d;border-radius:20px;background:#10221cbd;backdrop-filter:blur(12px);font-size:11px;color:#d5e2d9}
+@keyframes forest-arrive{from{opacity:.08;filter:brightness(.3)}to{opacity:1;filter:brightness(1)}}
+@keyframes title-arrive{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.skip-intro{display:none}}
