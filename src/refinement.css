@@ -27,3 +27,4 @@
 .static-grid{grid-template-rows:repeat(16,1fr)}
 .wall:has(.grid-fallback) .pin{height:calc(100% / 16 - 3px)}
 @media(min-width:701px){.wall{height:clamp(420px,58vh,690px);margin-top:-22px}.scene-heading{margin-top:0}.scene-heading h1{font-size:24px}.home{padding-top:0}.scene-footer{margin-top:0}}
+.track-row{display:flex;align-items:center;gap:8px}.track-row .track{flex:1;min-width:0}.remove-track{font-size:11px;color:#d8bdb5;padding:10px 8px;border-radius:7px;flex-shrink:0}.remove-track:hover{background:#d9927d20}.delete-trigger{margin-left:10px;color:#e0b9ac}
